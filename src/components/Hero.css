@@ -1,0 +1,101 @@
+.hero {
+  position: relative; z-index: 1;
+  min-height: 100vh; display: flex; align-items: center;
+  padding: 8rem 4rem 4rem;
+  gap: 4rem; max-width: 1200px; margin: 0 auto;
+}
+.hero-content { flex: 1; max-width: 560px; }
+
+.hero-tag {
+  display: inline-block;
+  padding: 0.35rem 1rem; border-radius: 50px;
+  background: rgba(0,212,255,0.08); border: 1px solid rgba(0,212,255,0.2);
+  color: var(--accent); font-size: 0.8rem; font-weight: 500;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+.hero-name {
+  font-family: var(--font-head); font-size: clamp(4rem, 8vw, 7rem);
+  font-weight: 800; line-height: 0.9;
+  letter-spacing: -3px; margin-bottom: 1.5rem; color: var(--text);
+}
+.outline {
+  -webkit-text-stroke: 2px var(--accent);
+  color: transparent;
+}
+.hero-desc {
+  font-size: 1.05rem; color: var(--text2);
+  line-height: 1.75; margin-bottom: 2.5rem; max-width: 420px;
+}
+.hero-cta { display: flex; gap: 1rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+.hero-cta button { font-family: var(--font-body); }
+
+.hero-socials { display: flex; gap: 1rem; }
+.hero-socials a {
+  width: 42px; height: 42px; border-radius: 50%;
+  border: 1.5px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text2); font-size: 0.9rem;
+  transition: border-color 0.3s, color 0.3s, transform 0.3s;
+}
+.hero-socials a:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-3px); }
+
+/* ---- Visual ---- */
+.hero-visual {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  position: relative; min-height: 380px;
+}
+.avatar-ring { position: relative; width: 280px; height: 280px; }
+.avatar-inner {
+  position: absolute; inset: 30px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent2), var(--accent));
+  display: flex; align-items: center; justify-content: center; z-index: 2;
+}
+.avatar-letters {
+  font-family: var(--font-head); font-size: 3.5rem; font-weight: 800;
+  color: #fff; letter-spacing: -2px;
+}
+.ring {
+  position: absolute; border-radius: 50%; border: 1px solid;
+  animation: spin linear infinite;
+}
+.ring1 { inset: 10px; border-color: rgba(0,212,255,0.3); animation-duration: 8s; }
+.ring2 { inset: 0; border-color: rgba(124,58,237,0.25); animation-duration: 13s; animation-direction: reverse; }
+.ring3 { inset: -12px; border-color: rgba(0,212,255,0.1); animation-duration: 22s; }
+@keyframes spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+
+.float-badge {
+  position: absolute; padding: 0.5rem 1rem; border-radius: 50px;
+  background: var(--surface); border: 1px solid var(--border);
+  font-size: 0.8rem; font-weight: 600; color: var(--text);
+  display: flex; align-items: center; gap: 0.5rem;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+.badge1 { top: 10px; right: -10px; color: var(--accent); animation: floatY 4s ease-in-out infinite; }
+.badge2 { bottom: 40px; right: -20px; color: #ffd700; animation: floatY 4s ease-in-out infinite 1.5s; }
+.badge3 { bottom: 20px; left: -20px; color: var(--accent3); animation: floatY 4s ease-in-out infinite 0.7s; }
+@keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+.scroll-hint {
+  position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  color: var(--text2); font-size: 0.72rem; letter-spacing: 0.1em;
+}
+.scroll-line {
+  width: 1px; height: 50px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
+
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column; padding: 7rem 1.5rem 4rem;
+    text-align: center; gap: 3rem;
+  }
+  .hero-content { max-width: 100%; }
+  .hero-cta, .hero-socials { justify-content: center; }
+  .hero-desc { max-width: 100%; }
+  .hero-visual { min-height: 300px; }
+  .scroll-hint { display: none; }
+}

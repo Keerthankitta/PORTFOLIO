@@ -1,0 +1,40 @@
+.about { background: var(--bg2); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+.about-left p { color: var(--text2); line-height: 1.8; margin-bottom: 1.2rem; font-size: 1rem; }
+.about-stats { display: flex; gap: 2.5rem; margin-top: 2.5rem; }
+.stat { display: flex; flex-direction: column; }
+.stat-num {
+  font-family: var(--font-head); font-size: 2.6rem; font-weight: 800;
+  color: var(--accent); letter-spacing: -2px;
+}
+.stat-label { font-size: 0.78rem; color: var(--text2); text-transform: uppercase; letter-spacing: 0.08em; }
+
+.edu-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 1.5rem; margin-bottom: 1rem;
+  display: flex; gap: 1.2rem; align-items: flex-start;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.edu-card:hover { border-color: rgba(0,212,255,0.3); transform: translateX(4px); }
+.edu-icon {
+  width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--accent2), var(--accent));
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 1rem;
+}
+.edu-year { font-size: 0.74rem; color: var(--accent); font-weight: 600; letter-spacing: 0.08em; }
+.edu-info h4 { font-family: var(--font-head); font-weight: 700; font-size: 0.95rem; margin: 0.2rem 0; }
+.edu-info p { font-size: 0.82rem; color: var(--text2); }
+.edu-grade { font-size: 0.78rem; color: var(--accent3); font-weight: 600; }
+
+.lang-row { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-top: 1rem; }
+.lang-label { font-size: 0.78rem; color: var(--text2); font-weight: 500; }
+.lang-pill {
+  padding: 0.25rem 0.75rem; border-radius: 50px;
+  background: rgba(0,212,255,0.08); border: 1px solid rgba(0,212,255,0.2);
+  font-size: 0.74rem; color: var(--accent); font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+}
